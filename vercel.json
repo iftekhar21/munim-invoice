@@ -1,0 +1,6 @@
+{
+  "buildCommand": "cd mobile && flutter config --enable-web && flutter pub get && flutter build web --release --dart-define=API_BASE=$API_BASE",
+  "outputDirectory": "mobile/build/web",
+  "framework": null,
+  "rewrites": [{"source": "/(.*)", "destination": "/index.html"}]
+}

@@ -7,12 +7,15 @@ jobs:
       - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with: {channel: stable}
-      - run: cd mobile && flutter create --platforms=android . && flutter pub get
+      - run: cd mobile && flutter create --platforms=android .
+      - name: Restore app code overwritten by flutter create
+        run: |
+          git checkout -- mobile/lib mobile/pubspec.yaml
+          cd mobile && flutter pub get
       - name: Force Android SDK 36
         run: |
           sed -i -E 's/compileSdk = .*/compileSdk = 36/' mobile/android/app/build.gradle.kts
           sed -i -E 's/targetSdk = .*/targetSdk = 36/' mobile/android/app/build.gradle.kts
-          grep -E 'compileSdk|targetSdk' mobile/android/app/build.gradle.kts
       - run: cd mobile && flutter build apk --release --dart-define=DEMO=true
       - uses: actions/upload-artifact@v5
         with: {name: munim-apk, path: mobile/build/app/outputs/flutter-apk/app-release.apk}

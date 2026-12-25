@@ -9,8 +9,8 @@ class _S extends State<More>{String plan='pro';int used=86;double limit=50000,va
   const Divider(),const Text('Plan & billing',style:TextStyle(fontWeight:FontWeight.w700)),
   ListTile(title:Text(plan.toUpperCase()),subtitle:Text('$used / $cap invoices this month')),
   LinearProgressIndicator(value:used/cap),
-  for(final p in [('free','Free','₹0 • 30 invoices'),('pro','Pro','₹699/mo • 300 invoices'),('business','Business','₹1,999/mo • 1,500 invoices')])
-    RadioListTile(value:p.$1,groupValue:plan,onChanged:Api.role=='owner'?(v)=>setState(()=>plan=v!):null,title:Text(p.$2),subtitle:Text(p.$3)),
+  for(final p in <(String,String,String)>[('free','Free','₹0 - 30 invoices'),('pro','Pro','₹699/mo - 300 invoices'),('business','Business','₹1,999/mo - 1,500 invoices')])
+  RadioListTile<String>(value:p.$1,groupValue:plan,onChanged:Api.role=='owner'?(String? v)=>setState(()=>plan=v!):null,title:Text(p.$2),subtitle:Text(p.$3)),
   const Divider(),const Text('Team',style:TextStyle(fontWeight:FontWeight.w700)),
   for(final m in team)ListTile(title:Text(m.$1),trailing:Text(m.$2)),
   const Divider(),const Text('Settings',style:TextStyle(fontWeight:FontWeight.w700)),
